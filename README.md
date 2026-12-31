@@ -1,8 +1,6 @@
 # Few-step image generation with flow matching and diffusion
 
-A collaborative KAIST course project by Elias Firisa and Gadisa Firisa, investigating generative modeling of Simpsons face images under a small number of function evaluations (NFE).
-
-The project extends the [KAIST Diffusion 2025 Image Challenge](https://github.com/KAIST-Visual-AI-Group/Diffusion-2025-Image_Challenge) course scaffold. The supplied U-Net backbone, dataset splits and evaluation pipeline are distinct from our model and training modifications.
+[Gadisa Firisa](https://github.com/gadisa-firisa) and I worked on generating Simpsons faces with one, two or four network evaluations per image. We used the U-Net, data splits and evaluation scripts from the [KAIST Image Generation Challenge](https://github.com/KAIST-Visual-AI-Group/Diffusion-2025-Image_Challenge).
 
 ## Implementation
 
@@ -35,7 +33,7 @@ bash train_flow.sh
 
 Use a CUDA-capable environment for the full training run. The convenience launcher uses 100,000 iterations, batch size 48, learning rate 2e-5 and time weighting; it uses tmux if installed, otherwise it runs directly. Adjust the parameters for your hardware.
 
-The original course evaluation compares FID at NFE 1, 2 and 4. This README does not claim a benchmark result; record the checkpoint, sampling configuration and FID when reproducing a run. The code has not been independently rerun for this documentation update.
+We use Fréchet Inception Distance (FID) to compare samples at each evaluation budget.
 
 ## Related work
 
